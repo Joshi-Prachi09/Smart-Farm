@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriSmart | Smart Agriculture Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --forest: #0f3823;
+    --forest-deep: #092416;
+    --leaf: #236e3a;
+    --lime: #88d142;
+    --lime-soft: #e9f5de;
+    --cream: #f4f9ef;
+    --ink: #1e3224;
+    --muted: #5b6d60;
+    --border: #d5e2d2;
+    --white: #ffffff;
+    --shadow: 0 12px 30px rgba(15, 56, 35, 0.08);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+    font-family: "Fraunces", Georgia, serif;
+}
+
+/* NAVBAR */
+header {
+    background: rgba(15, 56, 35, 0.96);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover { color: #b5ee79; }
+
+.auth-btn {
+    background: var(--lime);
+    color: var(--forest) !important;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700 !important;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.auth-btn:hover {
+    background: var(--white);
+    transform: translateY(-1px);
+}
+
+.auth-btn.logout-btn {
+    background: transparent;
+    color: var(--white) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.auth-btn.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #b5ee79 !important;
+}
+
+.user-badge {
+    color: #b5ee79;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    color: var(--white);
+    background:
+        linear-gradient(95deg, rgba(9, 36, 22, 0.92) 0%, rgba(9, 36, 22, 0.65) 55%, rgba(9, 36, 22, 0.25) 100%),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600") center/cover;
+}
+
+.hero-content { max-width: 660px; }
+
+.tagline {
+    display: inline-block;
+    background: rgba(136, 209, 66, 0.16);
+    border: 1px solid rgba(136, 209, 66, 0.45);
+    color: #c2f48b;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.4vw, 60px);
+    line-height: 1.12;
+    margin: 20px 0;
+}
+
+.hero h1 span { color: #a9eb66; }
+
+.hero p {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 32px;
+    max-width: 560px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lime);
+    color: var(--forest);
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    background: #9ce156;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* STATS STRIP */
+.stats {
+    max-width: 1120px;
+    margin: -42px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.stats-grid {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: hidden;
+}
+
+.stat-item {
+    padding: 24px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-item strong {
+    display: block;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 28px;
+    color: var(--leaf);
+}
+
+.stat-item span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* SECTIONS */
+.section { padding: 80px 8%; }
+.section-alt { background: var(--cream); }
+
+.heading {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 44px;
+}
+
+.heading span {
+    color: var(--leaf);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.heading h2 {
+    font-size: clamp(28px, 3.5vw, 38px);
+    color: var(--forest);
+    margin-top: 8px;
+}
+
+.heading p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* ABOUT */
+.about-box {
+    max-width: 840px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 17px;
+    color: var(--muted);
+}
+
+/* CARDS */
+.feature-grid, .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--white);
+    padding: 30px 22px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+}
+
+.card:hover { transform: translateY(-6px); }
+
+.card .icon { font-size: 36px; }
+.card h3 { color: var(--leaf); margin: 14px 0 10px; font-size: 20px; }
+.card p { color: var(--muted); font-size: 15px; }
+
+/* CROPS */
+.crop-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+}
+
+.search-box input {
+    width: 280px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.search-box button {
+    padding: 12px 18px;
+    background: var(--leaf);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.pill {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pill.active {
+    background: var(--forest);
+    color: var(--white);
+    border-color: var(--forest);
+}
+
+.crop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.crop-card {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+}
+
+.crop-card:hover { transform: translateY(-6px); }
+
+.crop-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.crop-info { padding: 20px; }
+.crop-info h3 { color: var(--leaf); margin-bottom: 8px; font-size: 20px; }
+.crop-info p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+
+.season-tag {
+    display: inline-block;
+    background: var(--lime-soft);
+    color: var(--forest);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#noResults {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* SCHEMES */
+.scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.scheme-card {
+    padding: 28px;
+    background: var(--cream);
+    border-left: 5px solid var(--lime);
+    border-radius: 10px;
+}
+
+.scheme-card h3 { color: var(--forest); margin-bottom: 10px; font-size: 21px; }
+.scheme-card p { color: var(--muted); margin-bottom: 16px; }
+.scheme-card a { color: var(--leaf); font-weight: 700; text-decoration: none; }
+.scheme-card a:hover { text-decoration: underline; }
+
+/* MARKET */
+.market {
+    text-align: center;
+    background: #eaf4e4;
+}
+
+.market p { max-width: 620px; margin: 0 auto 24px; color: var(--muted); }
+.note { font-size: 13px; margin-top: 14px; }
+
+/* CONTACT */
+.contact form {
+    max-width: 620px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.contact textarea { height: 130px; resize: vertical; }
+
+#formMessage {
+    color: var(--leaf);
+    font-weight: 700;
+    text-align: center;
+    min-height: 22px;
+}
+
+/* FOOTER */
+footer {
+    background: var(--forest-deep);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 20px;
+    line-height: 1.9;
+}
+
+/* MODAL */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 36, 22, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+    background: var(--white);
+    width: 100%;
+    max-width: 400px;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.modal h3 { color: var(--forest); font-size: 24px; margin-bottom: 8px; }
+.modal p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.modal input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .feature-grid, .crop-grid, .tips-grid { grid-template-columns: repeat(2, 1fr); }
+    .scheme-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .menu-btn { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        width: 100%;
+        background: var(--forest);
+        padding: 22px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .nav-links.active { display: flex; }
+
+    .stats { margin-top: 24px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+
+    .feature-grid, .crop-grid, .tips-grid { grid-template-columns: 1fr; }
+    .search-box input { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav class="navbar" aria-label="Primary Navigation">
+    <a href="#home" class="logo">🌱 AgriSmart</a>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="web.html">Home</a></li>
+        <li><a href="home.html">About</a></li>
+        <li><a href="crop.html">Crops</a></li>
+        <li><a href="tips.html">Farming Tips</a></li>
+        <li><a href="eqe.html">smart farming equipment</a></li>
+        <li><a href="market.html">Market</a></li>s
+        <li><a href="gov.html">Schemes</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        
+        <button class="auth-btn logout-btn" id="logoutBtn" type="button">Logout</button>
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    if (!window.confirm("Log out of AgriSmart?")) return;
+    sessionStorage.removeItem("agriUser");
+    updateLoginStatus();
+});
+</script>
+        <li><button class="auth-btn logout-btn" id="logoutBtn" type="button" hidden>Logout</button></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+    <span class="tagline">Smart Farming Portal</span>
+    <h1>Practical Agriculture for a <span>Better Harvest</span></h1>
+    <p>
+        Crop guides, seasonal calendars, soil health advice, and official support portals in one clear workspace for growers.
+    </p>
+    <div class="hero-actions">
+        <a href="#crops" class="btn">Browse Crops →</a>
+        <a href="#schemes" class="btn btn-outline">Farmer Schemes</a>
+    </div>
+</div>
+</section>
+
+<!-- QUICK STATS -->
+<div class="stats">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <strong>3 Seasons</strong>
+            <span>Kharif, Rabi &amp; Long-Duration</span>
+        </div>
+        <div class="stat-item">
+            <strong>4 Core Pillars</strong>
+            <span>Soil, Water, Rotation &amp; IPM</span>
+        </div>
+        <div class="stat-item">
+            <strong>Official Links</strong>
+            <span>PM-KISAN, PMFBY &amp; Agmarknet</span>
+        </div>
+    </div>
+</div>
+
+
+
+</script>
+
+</body>
+</html>

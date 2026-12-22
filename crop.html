@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Major Crops of Maharashtra | MahaKisan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f5f8ef;
+    color: #333;
+}
+
+/* NAVIGATION BAR */
+
+header {
+    width: 100%;
+    background: #123d28;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.logo {
+    color: #a5df75;
+    font-size: 26px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a5df75;
+}
+
+.logout-btn {
+    background: #a5df75;
+    color: #123d28;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* CROPS SECTION */
+
+.crops-section {
+    padding: 50px 7%;
+    background: #f5f8ef;
+    text-align: center;
+}
+
+.crops-section h1 {
+    color: #285b27;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.crops-section > p {
+    color: #666;
+    font-size: 14px;
+}
+
+.crop-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.crop-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    box-shadow: 0 5px 15px #0002;
+    transition: 0.3s;
+}
+
+.crop-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px #0002;
+}
+
+.crop-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.crop-card h2 {
+    color: #286b32;
+    font-size: 20px;
+    margin: 15px 0 10px;
+}
+
+.crop-card p {
+    padding: 0 12px;
+    color: #444;
+    line-height: 1.6;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0c281b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    header {
+        padding: 17px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #123d28;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .crops-section h1 {
+        font-size: 28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header>
+
+<a href="index.html" class="logo">🌱 AgriSmart</a>
+    </a>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+
+        <a href="web.html">Home</a>
+        <a href="home.html">About</a>
+        <a href="crop.html">Crops</a>
+        <a href="tips.html">Farming Tips</a>
+        <a href="eqe.html">Smart Equipment</a>
+        <a href="market.html">Market</a>
+        <a href="gov.html">Schemes</a>
+        <a href="contact.html">Contact</a>
+
+        <button class="logout-btn" onclick="logoutUser()">
+            Logout
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- CROPS SECTION -->
+
+<section class="crops-section" id="crops">
+
+    <h1>Major Crops of Maharashtra</h1>
+
+    <p>
+        Explore important agricultural crops,
+        their seasons and uses.
+    </p>
+
+    <div class="crop-container">
+
+        <div class="crop-card">
+
+            <img src="rise.jpg" alt="Rice">
+
+            <h2>Rice (भात)</h2>
+
+            <p><b>Season:</b> Kharif</p>
+
+            <p>
+                Rice is an important food crop
+                grown mainly in Konkan and other
+                regions of Maharashtra.
+            </p>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="wheat.webp" alt="Wheat">
+
+            <h2>Wheat (गहू)</h2>
+
+            <p><b>Season:</b> Rabi</p>
+
+            <p>
+                Wheat is a major cereal crop
+                used for making chapati, bread
+                and other food products.
+            </p>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="Jowar.jpg" alt="Jowar">
+
+            <h2>Jowar (ज्वारी)</h2>
+
+            <p><b>Season:</b> Kharif / Rabi</p>
+
+            <p>
+                Jowar is a nutritious millet
+                cultivated in dry regions.
+            </p>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="bajri.jpg" alt="Bajra">
+
+            <h2>Bajra (बाजरी)</h2>
+
+            <p><b>Season:</b> Kharif</p>
+
+            <p>
+                Bajra is a drought-tolerant
+                millet crop and a source of food.
+            </p>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="Sugarcane.jpg" alt="Sugarcane">
+
+            <h2>Sugarcane (ऊस)</h2>
+
+            <p><b>Season:</b> Long-duration</p>
+
+            <p>
+                Sugarcane is used for producing
+                sugar, jaggery and other products.
+            </p>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="Cotton.jpg" alt="Cotton">
+
+            <h2>Cotton (कापूस)</h2>
+
+            <p><b>Season:</b> Kharif</p>
+
+            <p>
+                Cotton is an important cash crop
+                used in the textile industry.
+            </p>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="Soybean.jpg" alt="Soybean">
+
+            <h2>Soybean (सोयाबीन)</h2>
+
+            <p><b>Season:</b> Kharif</p>
+
+            <p>
+                Soybean is an oilseed crop and
+                an important source of protein.
+            </p>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="onine.jpg" alt="Onion">
+
+            <h2>Onion (कांदा)</h2>
+
+            <p><b>Season:</b> Rabi / Kharif</p>
+
+            <p>
+                Maharashtra is a major onion
+                producing state in India.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu() {
+
+    document.getElementById("navbar").classList.toggle("show");
+
+}
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll("#navbar a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navbar").classList.remove("show");
+
+    });
+
+});
+
+// LOGOUT FUNCTION
+
+function logoutUser() {
+
+    if (confirm("Are you sure you want to logout?")) {
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

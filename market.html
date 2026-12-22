@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market | AgriSmart</title>
+
+<style>
+
+:root {
+    --forest: #0f3823;
+    --leaf: #236e3a;
+    --lime: #88d142;
+    --lime-soft: #e9f5de;
+    --cream: #f4f9ef;
+    --ink: #1e3224;
+    --muted: #5b6d60;
+    --border: #d5e2d2;
+    --white: #ffffff;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.5;
+}
+
+/* HEADER AND NAVIGATION */
+
+header {
+    background: var(--forest);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.links {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.links a.active,
+.links a:hover {
+    color: #b5ee79;
+}
+
+/* LOGOUT BUTTON */
+
+.auth-btn {
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.logout-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: var(--forest);
+    color: var(--white);
+    padding: 44px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.hero p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+}
+
+/* MAIN CONTENT */
+
+.wrap {
+    max-width: 1120px;
+    margin: 28px auto 56px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.card h2 {
+    color: var(--forest);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* CONTROLS */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.controls input {
+    flex: 1 1 180px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.pill {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.pill.active {
+    background: var(--forest);
+    color: var(--white);
+    border-color: var(--forest);
+}
+
+/* TABLE */
+
+.table-box {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--cream);
+    color: var(--forest);
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tbody tr:hover {
+    background: var(--lime-soft);
+}
+
+.badge {
+    background: var(--lime-soft);
+    color: var(--forest);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* CALCULATOR */
+
+.field {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--forest);
+    margin-bottom: 4px;
+}
+
+.field input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.result {
+    background: var(--lime-soft);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 8px;
+}
+
+.result strong {
+    display: block;
+    font-size: 20px;
+    color: var(--forest);
+}
+
+.result span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    .wrap {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .links {
+        display: none;
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        background: var(--forest);
+        flex-direction: column;
+        padding: 16px 20px;
+        align-items: flex-start;
+    }
+
+    .links.open {
+        display: flex;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER / NAVIGATION -->
+
+<header>
+
+<div class="nav">
+
+<a href="index.html" class="logo">🌱 AgriSmart</a>
+
+<button class="menu-btn" id="menuBtn"
+type="button" aria-label="Open navigation menu"
+aria-expanded="false">
+☰
+</button>
+
+<nav>
+<ul class="links" id="navLinks">
+
+<li><a href="web.html">Home</a></li>
+
+<li><a href="home.html">About</a></li>
+
+<li><a href="crop.html">Crops</a></li>
+
+<li><a href="tips.html">Farming Tips</a></li>
+
+<li><a href="eqe.html">Smart Equipment</a></li>
+
+<li><a href="market.html" class="active">Market</a></li>
+
+<li><a href="gov.html">Schemes</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+</nav>
+
+<button class="auth-btn logout-btn"
+id="logoutBtn" type="button">
+Logout
+</button>
+
+</div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<h1>Market Watchlist</h1>
+
+<p>
+Click a sample row to load its rate into the net-sale calculator.
+
+<a href="https://agmarknet.gov.in/"
+target="_blank"
+rel="noopener noreferrer"
+style="color:#b5ee79;">
+Agmarknet
+</a>
+
+</p>
+
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="wrap">
+
+<!-- MARKET RATES -->
+
+<section class="card">
+
+<h2>Sample Mandi Rates</h2>
+
+<div class="controls">
+
+<input type="text"
+id="search"
+placeholder="Search crop or mandi...">
+
+<button class="pill active"
+type="button"
+data-group="all">All</button>
+
+<button class="pill"
+type="button"
+data-group="cereals">Cereals</button>
+
+<button class="pill"
+type="button"
+data-group="vegetables">Vegetables</button>
+
+<button class="pill"
+type="button"
+data-group="fiber">Fiber</button>
+
+</div>
+
+<div class="table-box">
+
+<table id="table">
+
+<thead>
+
+<tr>
+<th>Crop</th>
+<th>Group</th>
+<th>Mandi</th>
+<th>Rate (₹/q)</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr data-group="cereals" data-rate="2450">
+<td>Wheat</td>
+<td><span class="badge">Cereals</span></td>
+<td>Indore</td>
+<td>2,450</td>
+</tr>
+
+<tr data-group="cereals" data-rate="2320">
+<td>Paddy</td>
+<td><span class="badge">Cereals</span></td>
+<td>Karnal</td>
+<td>2,320</td>
+</tr>
+
+<tr data-group="vegetables" data-rate="2180">
+<td>Onion</td>
+<td><span class="badge">Vegetables</span></td>
+<td>Lasalgaon</td>
+<td>2,180</td>
+</tr>
+
+<tr data-group="vegetables" data-rate="1420">
+<td>Potato</td>
+<td><span class="badge">Vegetables</span></td>
+<td>Agra</td>
+<td>1,420</td>
+</tr>
+
+<tr data-group="fiber" data-rate="7150">
+<td>Cotton</td>
+<td><span class="badge">Fiber</span></td>
+<td>Rajkot</td>
+<td>7,150</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p class="note">
+Demo figures only; verify live arrivals on official portals.
+</p>
+
+</section>
+
+
+<!-- NET SALE CALCULATOR -->
+
+<aside class="card">
+
+<h2>Net Sale Calculator</h2>
+
+<div class="field">
+
+<label for="qty">Quantity (quintals)</label>
+
+<input type="number"
+id="qty"
+min="0"
+step="0.5"
+value="10">
+
+</div>
+
+<div class="field">
+
+<label for="rate">Rate (₹ / quintal)</label>
+
+<input type="number"
+id="rate"
+min="0"
+step="10"
+value="2450">
+
+</div>
+
+<div class="field">
+
+<label for="cost">Transport &amp; handling (₹)</label>
+
+<input type="number"
+id="cost"
+min="0"
+step="50"
+value="1800">
+
+</div>
+
+<div class="result" aria-live="polite">
+
+<strong id="net">₹22,700</strong>
+
+<span id="detail">
+Gross ₹24,500 − Cost ₹1,800
+</span>
+
+</div>
+
+</aside>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>🌱 AgriSmart Agriculture Portal</h3>
+
+<p>Smart Technology | Smart Farming | Better Future</p>
+
+<p>© 2026 AgriSmart. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    const open = navLinks.classList.toggle("open");
+
+    menuBtn.setAttribute("aria-expanded", String(open));
+
+});
+
+
+/* LOGOUT BUTTON */
+
+document.getElementById("logoutBtn")
+.addEventListener("click", function() {
+
+    if(confirm("Are you sure you want to logout?")) {
+
+        window.location.href = "login.html";
+
+    }
+
+});
+
+
+/* SEARCH AND FILTER */
+
+const search = document.getElementById("search");
+
+const pills = document.querySelectorAll(".pill");
+
+const rows = document.querySelectorAll("#table tbody tr");
+
+const qty = document.getElementById("qty");
+
+const rate = document.getElementById("rate");
+
+const cost = document.getElementById("cost");
+
+let group = "all";
+
+
+function filterTable() {
+
+    const q = search.value.toLowerCase().trim();
+
+    rows.forEach(r => {
+
+        const okGroup =
+        group === "all" || r.dataset.group === group;
+
+        const okText =
+        !q || r.textContent.toLowerCase().includes(q);
+
+        r.style.display =
+        okGroup && okText ? "" : "none";
+
+    });
+
+}
+
+
+search.addEventListener("input", filterTable);
+
+
+pills.forEach(p => p.addEventListener("click", () => {
+
+    pills.forEach(x => x.classList.remove("active"));
+
+    p.classList.add("active");
+
+    group = p.dataset.group;
+
+    filterTable();
+
+}));
+
+
+/* SELECT MARKET RATE */
+
+rows.forEach(r => r.addEventListener("click", () => {
+
+    rate.value = r.dataset.rate;
+
+    calc();
+
+}));
+
+
+/* NET SALE CALCULATOR */
+
+function calc() {
+
+    const gross =
+    (Number(qty.value) || 0) *
+    (Number(rate.value) || 0);
+
+    const expenses =
+    Number(cost.value) || 0;
+
+    const net = gross - expenses;
+
+    document.getElementById("net").textContent =
+    `₹${net.toLocaleString("en-IN")}`;
+
+    document.getElementById("detail").textContent =
+    `Gross ₹${gross.toLocaleString("en-IN")} − Cost ₹${expenses.toLocaleString("en-IN")}`;
+
+}
+
+
+[qty, rate, cost].forEach(el =>
+    el.addEventListener("input", calc)
+);
+
+calc();
+
+</script>
+
+</body>
+</html>

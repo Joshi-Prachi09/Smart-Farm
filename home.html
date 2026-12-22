@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | MahaKisan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9f6;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+nav {
+    background: #164b32;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 0;
+}
+
+nav a:hover {
+    color: #c5e8a5;
+}
+
+.logout-btn {
+    background: #c5e8a5;
+    color: #164b32;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* HERO */
+
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 16px;
+}
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px 0;
+}
+
+.section-title {
+    color: #164b32;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.intro img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.intro p {
+    color: #555;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.info-section {
+    background: #eaf2e9;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 7px;
+    border-top: 4px solid #438653;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+.card h3 {
+    color: #164b32;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+}
+
+.mission {
+    background: #164b32;
+    color: white;
+    padding: 35px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.mission h2 {
+    margin-bottom: 12px;
+}
+
+.mission p {
+    font-size: 14px;
+}
+
+.points {
+    padding-left: 20px;
+    color: #555;
+    font-size: 14px;
+}
+
+.points li {
+    margin: 9px 0;
+}
+
+footer {
+    background: #103b27;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav>
+
+<a href="#index.html" class="logo">🌱 AgriSmart</a>
+    <div class="nav-links">
+        <a href="web.html">Home</a>
+        <a href="home.html">About</a>
+        <a href="crop.html">Crops</a>
+        <a href="tips.html">Farming Tips</a>
+        <a href="eqe.html">Smart Equipment</a>
+        <a href="market.html">Market</a>
+        <a href="gov.html">Schemes</a>
+        <a href="contact.html">Contact</a>
+
+        <button class="logout-btn" onclick="logoutUser()">
+            Logout
+        </button>
+    </div>
+
+</nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<!-- INTRODUCTION -->
+<section class="container">
+    <div class="intro">
+
+        <div>
+            <h2 class="section-title">Who We Are</h2>
+
+            <p>
+                MahaKisan is an agriculture information platform
+                focused on providing useful and easy-to-understand
+                farming information for the people of Maharashtra.
+            </p>
+
+            <p>
+                Agriculture is an important part of Maharashtra's
+                economy and rural development. Farmers contribute
+                significantly to food production and the state's
+                agricultural growth.
+            </p>
+
+            <p>
+                Our platform brings crop information, farming
+                practices, government scheme details and modern
+                agricultural knowledge together in one place.
+            </p>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900"
+        alt="Indian farmer working in agricultural field">
+
+    </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="info-section">
+<div class="container">
+
+    <h2 class="section-title">Our Objectives</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>01. Agricultural Awareness</h3>
+            <p>
+                Provide reliable information about crops,
+                cultivation methods and agricultural practices.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>02. Farmer Support</h3>
+            <p>
+                Help farmers understand government schemes,
+                available benefits and important services.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>03. Modern Technology</h3>
+            <p>
+                Introduce modern farming technologies,
+                irrigation methods and smart agriculture.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- OUR SERVICES -->
+<section class="container">
+
+    <h2 class="section-title">What We Provide</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Crop Information</h3>
+            <p>
+                Details about food grains, pulses, oilseeds,
+                fruits and vegetables, including their growing seasons.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Government Schemes</h3>
+            <p>
+                Information about farmer welfare schemes,
+                crop insurance and agricultural support programmes.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Seasonal Farming</h3>
+            <p>
+                Information about Kharif, Rabi and Zaid crops
+                and their cultivation seasons.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Soil Management</h3>
+            <p>
+                Knowledge about soil testing, soil health,
+                nutrients and soil conservation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Irrigation Methods</h3>
+            <p>
+                Information about drip irrigation,
+                sprinkler systems and water conservation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Modern Agriculture</h3>
+            <p>
+                Awareness about farm machinery,
+                digital agriculture and improved techniques.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- MISSION AND VISION -->
+<section class="container">
+
+    <div class="mission">
+        <h2>Our Mission</h2>
+        <p>
+            To make agricultural knowledge accessible and
+            understandable, promote sustainable farming practices
+            and support agricultural awareness among farmers.
+        </p>
+    </div>
+
+    <div class="mission">
+        <h2>Our Vision</h2>
+        <p>
+            To contribute towards a knowledgeable, technology-aware
+            and sustainable agricultural future for Maharashtra.
+        </p>
+    </div>
+
+</section>
+
+<!-- IMPORTANCE -->
+<section class="info-section">
+<div class="container">
+
+    <h2 class="section-title">
+        Importance of Agriculture in Maharashtra
+    </h2>
+
+    <ul class="points">
+        <li>Agriculture provides employment and livelihoods in rural areas.</li>
+        <li>It contributes to food production and food security.</li>
+        <li>Maharashtra produces crops such as cotton, sugarcane, soybean, jowar and pulses.</li>
+        <li>Farming supports food processing and related industries.</li>
+        <li>Sustainable agricultural practices help conserve natural resources.</li>
+    </ul>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 MahaKisan | Supporting Maharashtra Agriculture 🌱</p>
+    <p>Knowledge • Technology • Innovation</p>
+</footer>
+
+<!-- LOGOUT SCRIPT -->
+<script>
+function logoutUser() {
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "login.html";
+    }
+}
+</script>
+
+</body>
+</html>

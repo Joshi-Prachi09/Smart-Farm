@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriSmart | Smart Farming Equipment</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:#f4f8f1;
+    color:#263b2a;
+}
+
+header{
+    background:#14532d;
+    color:white;
+    padding:20px 3%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+}
+
+/* NAVIGATION ADDED */
+
+nav ul{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    list-style:none;
+    gap:13px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 5px;
+    font-weight:bold;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{color:#b7f7a5;}
+
+/* LOGOUT BUTTON ADDED */
+
+.auth-btn{
+    border:none;
+    
+    padding:11px 20px;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.logout-btn{
+    background:#ef4444;
+    color:white;
+}
+
+.logout-btn:hover{
+    background:#b91c1c;
+}
+
+.hero{
+    min-height:380px;
+    background:linear-gradient(#0008,#0008),
+    url('https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=1400')
+    center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:40px 20px;
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.7;
+}
+
+.btn{
+    display:inline-block;
+    background:#84cc16;
+    color:#17351e;
+    padding:13px 25px;
+    margin-top:20px;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+.section{
+    padding:55px 7%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.heading h2{
+    font-size:32px;
+    color:#14532d;
+    margin-bottom:10px;
+}
+
+.heading p{
+    color:#666;
+    line-height:1.6;
+}
+
+.equipment-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 18px #0001;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 12px 25px #0002;
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    color:#166534;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#555;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.tag{
+    display:inline-block;
+    background:#dcfce7;
+    color:#166534;
+    padding:6px 10px;
+    border-radius:20px;
+    margin-top:12px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.features{
+    background:#e5f5e5;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.feature{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:scale(1.04);
+}
+
+.feature .emoji{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.feature h3{
+    color:#166534;
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:#666;
+    line-height:1.6;
+}
+
+.table-box{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    padding:15px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#166534;
+    color:white;
+}
+
+tr:hover{
+    background:#f0fdf4;
+}
+
+.tips{
+    background:#14532d;
+    color:white;
+    text-align:center;
+    padding:45px 20px;
+}
+
+.tips h2{
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+.tips p{
+    line-height:1.8;
+    max-width:800px;
+    margin:auto;
+}
+
+footer{
+    background:#092b17;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+/* RESPONSIVE NAVIGATION */
+
+@media(max-width:850px){
+    header{
+        justify-content:center;
+        text-align:center;
+    }
+
+    nav ul{
+        gap:10px;
+    }
+}
+
+@media(max-width:600px){
+    .hero h1{font-size:30px;}
+
+    nav ul{
+        flex-direction:column;
+    }
+
+    nav a{
+        display:inline-block;
+        margin:5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🌱 AgriSmart</div>
+
+    <nav>
+        <ul>
+            <li><a href="web.html">Home</a></li>
+            <li><a href="home.html">About</a></li>
+            <li><a href="crop.html">Crops</a></li>
+            <li><a href="tips.html">Farming Tips</a></li>
+            <li><a href="eqe.html">Smart Equipment</a></li>
+            <li><a href="market.html">Market</a></li>
+            <li><a href="gov.html">Schemes</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <button class="auth-btn logout-btn" id="logoutBtn" type="button">
+        Logout
+    </button>
+
+</header>
+
+<!-- EQUIPMENT SECTION -->
+
+<section class="section" id="equipment">
+
+<div class="heading">
+    <h2>Modern Farming Equipment</h2>
+    <p>Explore advanced agricultural machines and smart farming technologies.</p>
+</div>
+
+<div class="equipment-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=700" alt="Smart tractor">
+<div class="card-content">
+<h3>🚜 Smart Tractor</h3>
+<p>Smart tractors help farmers perform ploughing, planting and transportation efficiently. GPS technology can improve field navigation.</p>
+<span class="tag">GPS Technology</span>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700" alt="Drip irrigation">
+<div class="card-content">
+<h3>💧 Smart Irrigation System</h3>
+<p>Automatically manages water supply according to soil moisture and crop requirements. Helps reduce unnecessary water usage.</p>
+<span class="tag">Water Saving</span>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=700" alt="Agriculture drone">
+<div class="card-content">
+<h3>🚁 Agricultural Drone</h3>
+<p>Used for crop monitoring, field surveys and suitable agricultural spraying applications. Helps farmers observe large fields.</p>
+<span class="tag">Aerial Monitoring</span>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700" alt="Soil sensor">
+<div class="card-content">
+<h3>🌡️ Soil Moisture Sensor</h3>
+<p>Measures moisture levels in the soil and helps farmers decide when irrigation is required.</p>
+<span class="tag">Smart Sensors</span>
+</div>
+</div>
+
+<div class="card">
+<img src="har.jpg" alt="Harvester">
+<div class="card-content">
+<h3>🌾 Combine Harvester</h3>
+<p>Combines harvesting, threshing and grain separation operations to save labour and time.</p>
+<span class="tag">Harvesting Machine</span>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?w=700" alt="Greenhouse">
+<div class="card-content">
+<h3>🏡 Smart Greenhouse</h3>
+<p>Uses sensors and automated systems to monitor temperature, humidity, ventilation and irrigation.</p>
+<span class="tag">Climate Control</span>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=700" alt="Agricultural robot">
+<div class="card-content">
+<h3>🤖 Agricultural Robots</h3>
+<p>Robots can assist with selected farming tasks such as monitoring, weeding and harvesting.</p>
+<span class="tag">Automation</span>
+</div>
+</div>
+
+<div class="card">
+<img src="pp.jpg" alt="Weather station">
+<div class="card-content">
+<h3>🌤️ Smart Weather Station</h3>
+<p>Monitors rainfall, temperature, humidity and wind conditions to support better farming decisions.</p>
+<span class="tag">Weather Monitoring</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="section features" id="features">
+
+<div class="heading">
+<h2>Benefits of Smart Equipment</h2>
+<p>Technology makes agricultural activities more efficient and informed.</p>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature">
+<div class="emoji">💧</div>
+<h3>Water Conservation</h3>
+<p>Smart irrigation helps manage water according to crop needs.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">⏰</div>
+<h3>Time Saving</h3>
+<p>Machines reduce the time needed for many farming operations.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">📈</div>
+<h3>Better Productivity</h3>
+<p>Modern equipment can improve the efficiency of agricultural work.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">🌱</div>
+<h3>Soil Monitoring</h3>
+<p>Sensors help farmers understand soil moisture and field conditions.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">📡</div>
+<h3>Remote Monitoring</h3>
+<p>Connected devices help farmers check field information remotely.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">🌍</div>
+<h3>Sustainable Farming</h3>
+<p>Better resource management can support environmentally responsible farming.</p>
+</div>
+
+</div>
+</section>
+
+<!-- COMPARISON TABLE -->
+
+<section class="section" id="comparison">
+
+<div class="heading">
+<h2>Equipment Information Table</h2>
+<p>Understand the purpose of different smart farming equipment.</p>
+</div>
+
+<div class="table-box">
+<table>
+
+<tr>
+<th>Equipment</th>
+<th>Main Purpose</th>
+<th>Technology</th>
+</tr>
+
+<tr>
+<td>Smart Tractor</td>
+<td>Ploughing and field operations</td>
+<td>GPS</td>
+</tr>
+
+<tr>
+<td>Smart Irrigation</td>
+<td>Water management</td>
+<td>IoT Sensors</td>
+</tr>
+
+<tr>
+<td>Agricultural Drone</td>
+<td>Crop monitoring</td>
+<td>GPS and Cameras</td>
+</tr>
+
+<tr>
+<td>Soil Sensor</td>
+<td>Soil moisture measurement</td>
+<td>Sensor Technology</td>
+</tr>
+
+<tr>
+<td>Combine Harvester</td>
+<td>Harvesting and threshing</td>
+<td>Mechanical Technology</td>
+</tr>
+
+<tr>
+<td>Smart Greenhouse</td>
+<td>Climate monitoring</td>
+<td>Automation</td>
+</tr>
+
+<tr>
+<td>Agricultural Robot</td>
+<td>Automated farm tasks</td>
+<td>Robotics and AI</td>
+</tr>
+
+<tr>
+<td>Weather Station</td>
+<td>Weather monitoring</td>
+<td>Weather Sensors</td>
+</tr>
+
+</table>
+</div>
+</section>
+
+<!-- TIPS -->
+
+
+<script>
+
+document.getElementById("logoutBtn").addEventListener("click",function(){
+
+    if(confirm("Are you sure you want to logout?")){
+
+        window.location.href="login.html";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

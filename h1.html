@@ -1,0 +1,1327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MahaKisan | Maharashtra Agriculture Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f7faf5;
+    color:#263b2b;
+}
+
+/* NAVBAR */
+
+header{
+    width:100%;
+    background:#123d28;
+    padding:17px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 15px #0002;
+}
+
+.logo{
+    color:#a5df75;
+    font-size:26px;
+    font-weight:800;
+    text-decoration:none;
+}
+
+.logo span{
+    color:white;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:23px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#a5df75;
+}
+
+.nav-btn{
+    background:#a5df75;
+    color:#123d28;
+    padding:10px 18px;
+    border-radius:5px;
+    font-weight:700;
+}
+
+.logout-btn{
+    background:#a5df75;
+    color:#123d28;
+    padding:10px 18px;
+    border:none;
+    border-radius:5px;
+    font-family:'Poppins',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:white;
+    transform:translateY(-3px);
+}
+
+.menu-btn{
+    display:none;
+    color:white;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    min-height:590px;
+    background:
+    linear-gradient(90deg,#092b1ce8,#092b1c66),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800')
+    center/cover no-repeat;
+
+    display:flex;
+    align-items:center;
+    padding:70px 8%;
+    color:white;
+}
+
+.hero-content{
+    max-width:720px;
+    animation:fadeUp 1s ease;
+}
+
+.hero-tag{
+    display:inline-block;
+    background:#a5df75;
+    color:#153e27;
+    padding:9px 18px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.hero h1{
+    font-size:55px;
+    line-height:1.25;
+    margin:25px 0;
+}
+
+.hero h1 span{
+    color:#a5df75;
+}
+
+.hero p{
+    font-size:15px;
+    line-height:2;
+    color:#e5f1e7;
+    max-width:600px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 25px;
+    background:#a5df75;
+    color:#123d28;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:700;
+    margin-top:25px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:translateY(-5px);
+}
+
+.btn-outline{
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:#123d28;
+}
+
+/* WELCOME */
+
+.welcome{
+    padding:55px 8%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.welcome h2{
+    color:#17472c;
+    font-size:27px;
+    margin-bottom:10px;
+}
+
+.welcome p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.date-box{
+    background:#edf6e9;
+    border-left:5px solid #419958;
+    padding:20px 25px;
+    border-radius:7px;
+}
+
+.date-box h3{
+    color:#277640;
+    font-size:15px;
+}
+
+.date-box p{
+    color:#555;
+    margin-top:5px;
+}
+
+/* STATISTICS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding:40px 8%;
+    background:#eaf3e7;
+}
+
+.stat-card{
+    background:white;
+    text-align:center;
+    padding:25px 15px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 10px 25px #0001;
+}
+
+.stat-card h2{
+    color:#318c49;
+    font-size:32px;
+}
+
+.stat-card p{
+    color:#777;
+    font-size:13px;
+}
+
+/* COMMON SECTION */
+
+.section{
+    padding:75px 8%;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-heading span{
+    color:#389450;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+.section-heading h2{
+    font-size:34px;
+    color:#173e28;
+    margin:12px 0;
+}
+
+.section-heading p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* CROPS */
+
+.crop-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.crop-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #0001;
+    transition:.4s;
+}
+
+.crop-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 12px 25px #0002;
+}
+
+.crop-card img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+}
+
+.crop-content{
+    padding:20px;
+}
+
+.crop-content h3{
+    color:#267940;
+    font-size:19px;
+    margin-bottom:10px;
+}
+
+.crop-content p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.read-more{
+    display:inline-block;
+    margin-top:15px;
+    color:#278345;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+/* SEASON SECTION */
+
+.season-section{
+    background:#eaf3e7;
+}
+
+.season-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.season-card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    border-bottom:5px solid #4d9d5c;
+    transition:.3s;
+}
+
+.season-card:hover{
+    transform:translateY(-8px);
+}
+
+.season-card .icon{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.season-card h3{
+    color:#23783e;
+    margin-bottom:12px;
+}
+
+.season-card p{
+    color:#777;
+    font-size:13px;
+    line-height:1.9;
+}
+
+/* SCHEMES */
+
+.scheme-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.scheme-card{
+    background:white;
+    padding:28px;
+    border:1px solid #e4eee3;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.scheme-card:hover{
+    transform:translateY(-8px);
+    border-color:#4b9e5a;
+}
+
+.scheme-card .icon{
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.scheme-card h3{
+    color:#1f6b37;
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.scheme-card p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.scheme-link{
+    display:inline-block;
+    margin-top:15px;
+    color:#288447;
+    text-decoration:none;
+    font-weight:700;
+    font-size:13px;
+}
+
+/* FARMING TIPS */
+
+.tips-area{
+    background:#f0f6ec;
+}
+
+.tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+}
+
+.tip-card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    border-left:4px solid #459b56;
+    transition:.3s;
+}
+
+.tip-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 10px 25px #0001;
+}
+
+.tip-card .icon{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.tip-card h3{
+    color:#216e39;
+    margin-bottom:10px;
+    font-size:17px;
+}
+
+.tip-card p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* WHY CHOOSE US */
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.why-card{
+    text-align:center;
+    padding:25px;
+}
+
+.why-card .icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.why-card h3{
+    color:#24783d;
+    margin-bottom:10px;
+}
+
+.why-card p{
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* CTA */
+
+.cta{
+    padding:70px 8%;
+    text-align:center;
+    color:white;
+    background:
+    linear-gradient(120deg,#123d28ef,#287b43dd),
+    url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=1500')
+    center/cover;
+}
+
+.cta h2{
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+.cta p{
+    font-size:14px;
+    line-height:1.9;
+    color:#e0eee2;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0c281b;
+    color:white;
+    padding:50px 8% 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:35px;
+    margin-bottom:35px;
+}
+
+footer h3{
+    color:#a5df75;
+    margin-bottom:18px;
+}
+
+footer p,footer a{
+    color:#c4d5c7;
+    font-size:13px;
+    line-height:2.2;
+    text-decoration:none;
+    display:block;
+}
+
+footer a:hover{
+    color:#a5df75;
+}
+
+.copyright{
+    text-align:center;
+    border-top:1px solid #ffffff22;
+    padding-top:20px;
+    color:#aab9ad;
+    font-size:12px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+    header{
+        padding:17px 5%;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    nav{
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#123d28;
+        padding:20px;
+        flex-direction:column;
+        gap:20px;
+        align-items:center;
+    }
+
+    nav.show{
+        display:flex;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px){
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .hero{
+        min-height:480px;
+    }
+
+    .section-heading h2{
+        font-size:27px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+        padding:25px 5%;
+        gap:10px;
+    }
+
+    .welcome{
+        padding:35px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        🌱 Maha<span>Kisan</span>
+    </a>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+
+        <a href="web.html">Home</a>
+        <a href="home.html">About</a>
+        <a href="crop.html">Crops</a>
+        <a href="tips.html">Farming Tips</a>
+        <a href="eqe.html">Smart Equipment</a>
+        <a href="market.html">Market</a>
+        <a href="gov.html">Schemes</a>
+        <a href="contact.html">Contact</a>
+
+        <button class="logout-btn" onclick="logoutUser()">
+            Logout
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">WELCOME TO MAHAKISAN</span>
+
+        <h1>
+            Empowering Farmers,<br>
+            Growing a <span>Greener</span> Future.
+        </h1>
+
+        <p>
+            Your complete digital agriculture information portal.
+            Explore crop information, government schemes, smart
+            farming techniques and modern agricultural solutions
+            all in one place.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="crop.html" class="btn">
+                Explore Crops →
+            </a>
+
+            <a href="gov.html" class="btn btn-outline">
+                Government Schemes
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WELCOME SECTION -->
+
+<section class="welcome">
+
+    <div>
+
+        <h2>Welcome to MahaKisan Portal 🌾</h2>
+
+        <p>
+            Connecting Maharashtra's farmers with knowledge,
+            technology and agricultural opportunities.
+        </p>
+
+    </div>
+
+    <div class="date-box">
+
+        <h3>📅 Today's Date</h3>
+
+        <p id="todayDate">Loading...</p>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>35+</h2>
+        <p>Farming Tips</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>03</h2>
+        <p>Crop Seasons</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>06+</h2>
+        <p>Crop Categories</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Information Access</p>
+    </div>
+
+</section>
+
+
+<!-- POPULAR CROPS -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>AGRICULTURE INFORMATION</span>
+
+        <h2>Explore Major Crops</h2>
+
+        <p>
+            Learn about important crops cultivated across Maharashtra.
+        </p>
+
+    </div>
+
+    <div class="crop-grid">
+
+        <div class="crop-card">
+
+            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=700" alt="Rice farming">
+
+            <div class="crop-content">
+
+                <h3>🌾 Rice</h3>
+
+                <p>
+                    Rice is an important food crop grown mainly
+                    in Maharashtra's high-rainfall regions.
+                </p>
+
+                <a href="crop.html" class="read-more">Explore Crop →</a>
+
+            </div>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=700" alt="Cotton farming">
+
+            <div class="crop-content">
+
+                <h3>🌿 Cotton</h3>
+
+                <p>
+                    Cotton is an important commercial crop
+                    cultivated in several regions of Maharashtra.
+                </p>
+
+                <a href="crop.html" class="read-more">Explore Crop →</a>
+
+            </div>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=700" alt="Wheat farming">
+
+            <div class="crop-content">
+
+                <h3>🌱 Wheat</h3>
+
+                <p>
+                    Wheat is a major Rabi crop grown in suitable
+                    climatic and irrigation conditions.
+                </p>
+
+                <a href="crop.html" class="read-more">Explore Crop →</a>
+
+            </div>
+
+        </div>
+
+        <div class="crop-card">
+
+            <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=700" alt="Vegetable farming">
+
+            <div class="crop-content">
+
+                <h3>🥬 Vegetables</h3>
+
+                <p>
+                    Vegetables provide essential nutrients and
+                    important market opportunities for farmers.
+                </p>
+
+                <a href="crop.html" class="read-more">Explore Crop →</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEASONAL INFORMATION -->
+
+<section class="section season-section">
+
+    <div class="section-heading">
+
+        <span>SEASONAL FARMING</span>
+
+        <h2>Understand Crop Seasons</h2>
+
+        <p>
+            Choose suitable crops according to the agricultural season.
+        </p>
+
+    </div>
+
+    <div class="season-grid">
+
+        <div class="season-card">
+
+            <div class="icon">🌧️</div>
+
+            <h3>Kharif Season</h3>
+
+            <p>
+                June to October. Major crops include Rice,
+                Soybean, Cotton, Maize and Bajra.
+            </p>
+
+            <a href="crop.html" class="read-more">Learn More →</a>
+
+        </div>
+
+        <div class="season-card">
+
+            <div class="icon">❄️</div>
+
+            <h3>Rabi Season</h3>
+
+            <p>
+                October to March. Major crops include Wheat,
+                Gram, Jowar, Mustard and Onion.
+            </p>
+
+            <a href="crop.html" class="read-more">Learn More →</a>
+
+        </div>
+
+        <div class="season-card">
+
+            <div class="icon">☀️</div>
+
+            <h3>Zaid Season</h3>
+
+            <p>
+                Summer season. Major crops include Watermelon,
+                Muskmelon, Cucumber and vegetables.
+            </p>
+
+            <a href="crop.html" class="read-more">Learn More →</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GOVERNMENT SCHEMES -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>FARMER SUPPORT</span>
+
+        <h2>Government Agriculture Schemes</h2>
+
+        <p>
+            Explore agricultural support programmes and
+            opportunities available to eligible farmers.
+        </p>
+
+    </div>
+
+    <div class="scheme-grid">
+
+        <div class="scheme-card">
+
+            <div class="icon">💰</div>
+
+            <h3>PM-KISAN</h3>
+
+            <p>
+                A central government income support scheme
+                for eligible farmer families.
+            </p>
+
+            <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener" class="scheme-link">
+                Official Website →
+            </a>
+
+        </div>
+
+        <div class="scheme-card">
+
+            <div class="icon">🛡️</div>
+
+            <h3>PM Fasal Bima Yojana</h3>
+
+            <p>
+                Crop insurance programme providing eligible
+                farmers protection against specified crop losses.
+            </p>
+
+            <a href="https://pmfby.gov.in/" target="_blank" rel="noopener" class="scheme-link">
+                Official Website →
+            </a>
+
+        </div>
+
+        <div class="scheme-card">
+
+            <div class="icon">🌱</div>
+
+            <h3>Soil Health Card</h3>
+
+            <p>
+                Provides soil nutrient information and
+                fertilizer recommendations based on soil testing.
+            </p>
+
+            <a href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener" class="scheme-link">
+                Official Website →
+            </a>
+
+        </div>
+
+        <div class="scheme-card">
+
+            <div class="icon">🚜</div>
+
+            <h3>e-NAM</h3>
+
+            <p>
+                An electronic agricultural market platform
+                connecting participating markets and buyers.
+            </p>
+
+            <a href="https://www.enam.gov.in/" target="_blank" rel="noopener" class="scheme-link">
+                Official Website →
+            </a>
+
+        </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+
+        <a href="gov.html" class="btn">
+            View All Government Schemes →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FARMING TIPS -->
+
+<section class="section tips-area">
+
+    <div class="section-heading">
+
+        <span>SMART AGRICULTURE</span>
+
+        <h2>Useful Farming Tips</h2>
+
+        <p>
+            Simple practices for better crop management
+            and sustainable farming.
+        </p>
+
+    </div>
+
+    <div class="tips-grid">
+
+        <div class="tip-card">
+
+            <div class="icon">🌱</div>
+
+            <h3>Soil Testing</h3>
+
+            <p>
+                Test your soil regularly to understand
+                nutrient levels and fertility.
+            </p>
+
+        </div>
+
+        <div class="tip-card">
+
+            <div class="icon">💧</div>
+
+            <h3>Water Management</h3>
+
+            <p>
+                Use suitable drip irrigation and
+                water conservation techniques.
+            </p>
+
+        </div>
+
+        <div class="tip-card">
+
+            <div class="icon">🐛</div>
+
+            <h3>Pest Management</h3>
+
+            <p>
+                Monitor crops regularly and use
+                recommended integrated pest management.
+            </p>
+
+        </div>
+
+        <div class="tip-card">
+
+            <div class="icon">🚜</div>
+
+            <h3>Modern Technology</h3>
+
+            <p>
+                Explore agricultural machinery,
+                digital tools and smart farming methods.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+
+        <a href="tips.html" class="btn">
+            Explore All Farming Tips →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>OUR PURPOSE</span>
+
+        <h2>Why Choose MahaKisan?</h2>
+
+        <p>
+            A digital platform designed to make
+            agricultural knowledge more accessible.
+        </p>
+
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+
+            <div class="icon">📚</div>
+
+            <h3>Reliable Information</h3>
+
+            <p>
+                Access useful agricultural knowledge
+                and educational resources.
+            </p>
+
+        </div>
+
+        <div class="why-card">
+
+            <div class="icon">📱</div>
+
+            <h3>Easy Accessibility</h3>
+
+            <p>
+                Explore agricultural information
+                through a simple digital platform.
+            </p>
+
+        </div>
+
+        <div class="why-card">
+
+            <div class="icon">🌿</div>
+
+            <h3>Sustainable Farming</h3>
+
+            <p>
+                Learn techniques that support
+                natural resources and soil health.
+            </p>
+
+        </div>
+
+        <div class="why-card">
+
+            <div class="icon">💡</div>
+
+            <h3>Modern Innovation</h3>
+
+            <p>
+                Discover new agricultural ideas,
+                tools and farming technologies.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Let's Grow a Better Tomorrow! 🌱</h2>
+
+    <p>
+        Empowering Maharashtra's agriculture through
+        knowledge, innovation and technology.
+        <br>
+        Together, let's build a sustainable agricultural future.
+    </p>
+
+    <a href="home.html" class="btn">
+        Discover MahaKisan →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h3>🌱 MahaKisan</h3>
+
+            <p>
+                A digital agriculture information portal
+                dedicated to supporting Maharashtra's farmers
+                through knowledge and technology.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="home.html">About Us</a>
+            <a href="crop.html">Crop Information</a>
+            <a href="gov.html">Government Schemes</a>
+
+        </div>
+
+        <div>
+
+            <h3>Farmer Resources</h3>
+
+            <a href="tips.html">Farming Tips</a>
+            <a href="crop.html">Crop Guide</a>
+            <a href="gov.html">Farmer Support</a>
+
+        </div>
+
+        <div>
+
+            <h3>Our Mission</h3>
+
+            <p>
+                Smart Farming<br>
+                Sustainable Agriculture<br>
+                Digital Development<br>
+                Farmer Empowerment
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        © 2026 MahaKisan | Maharashtra Agriculture Portal
+
+        <br>
+
+        Designed for Smart and Sustainable Agriculture 🌿
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu(){
+
+    document.getElementById("navbar").classList.toggle("show");
+
+}
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll("#navbar a").forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        document.getElementById("navbar").classList.remove("show");
+
+    });
+
+});
+
+// LOGOUT FUNCTION
+
+function logoutUser(){
+
+    if(confirm("Are you sure you want to logout?")){
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+// CURRENT DATE
+
+let today = new Date();
+
+document.getElementById("todayDate").innerText =
+today.toLocaleDateString("en-IN",{
+    weekday:"long",
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+});
+
+</script>
+
+</body>
+</html>

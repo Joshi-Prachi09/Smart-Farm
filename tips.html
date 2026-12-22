@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Farming Tips | MahaKisan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f8f3;
+    color:#263b2b;
+}
+
+/* HEADER */
+
+header{
+    background:#123d28;
+    color:white;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    box-shadow:0 3px 15px #0002;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:#a5df75;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin:10px;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#a5df75;
+}
+
+.logout-btn{
+    background:#a5df75;
+    color:#123d28;
+    border:none;
+    padding:10px 18px;
+    border-radius:6px;
+    font-weight:700;
+    cursor:pointer;
+    margin-left:10px;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:white;
+    transform:translateY(-3px);
+}
+
+
+.hero-content{
+    max-width:700px;
+    animation:slideUp 1s ease;
+}
+
+.hero span{
+    background:#a5df75;
+    color:#123d28;
+    padding:8px 17px;
+    border-radius:25px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.hero h1{
+    font-size:52px;
+    line-height:1.2;
+    margin:25px 0;
+}
+
+.hero h1 strong{
+    color:#a5df75;
+}
+
+.hero p{
+    font-size:16px;
+    line-height:1.9;
+    color:#e8f5e9;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 27px;
+    background:#a5df75;
+    color:#123d28;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:700;
+    margin-top:25px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:translateY(-4px);
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    padding:35px 8%;
+    background:white;
+    text-align:center;
+}
+
+.stat-box h2{
+    color:#278345;
+    font-size:32px;
+}
+
+.stat-box p{
+    color:#777;
+    font-size:13px;
+}
+
+/* SECTION */
+
+.section{
+    padding:70px 8%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.heading span{
+    color:#379650;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+.heading h2{
+    font-size:34px;
+    margin:12px 0;
+    color:#173e28;
+}
+
+.heading p{
+    color:#777;
+    font-size:14px;
+}
+
+/* SEARCH */
+
+.search-area{
+    max-width:650px;
+    margin:0 auto 35px;
+    display:flex;
+    gap:10px;
+}
+
+.search-area input{
+    width:100%;
+    padding:15px 20px;
+    border:1px solid #dce7dc;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+}
+
+.search-area input:focus{
+    border-color:#379650;
+}
+
+/* FILTER */
+
+.filters{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.filters button{
+    padding:10px 20px;
+    border:1px solid #379650;
+    background:white;
+    color:#267440;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.filters button:hover,
+.filters button.active{
+    background:#267440;
+    color:white;
+}
+
+/* TIPS GRID */
+
+.tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:23px;
+}
+
+.tip-card{
+    background:white;
+    border-radius:12px;
+    padding:27px;
+    border:1px solid #e7eee6;
+    box-shadow:0 5px 18px #00000008;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.tip-card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:#51a765;
+}
+
+.tip-card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 12px 28px #00000015;
+}
+
+.tip-number{
+    font-size:12px;
+    font-weight:700;
+    color:#419958;
+    letter-spacing:2px;
+}
+
+.tip-icon{
+    font-size:35px;
+    margin:15px 0;
+}
+
+.tip-card h3{
+    color:#17472c;
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+.tip-card p{
+    color:#737d74;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.tip-card.hidden{
+    display:none;
+}
+
+/* SEASON */
+
+.season{
+    background:#eaf3e7;
+}
+
+.season-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.season-card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    border-bottom:5px solid #4c9e58;
+    box-shadow:0 5px 18px #0001;
+    transition:.3s;
+}
+
+.season-card:hover{
+    transform:translateY(-7px);
+}
+
+.season-card h3{
+    color:#24783d;
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.season-card p{
+    font-size:13px;
+    line-height:1.9;
+    color:#666;
+}
+
+.season-card ul{
+    margin:15px 0 0 20px;
+    color:#555;
+    font-size:13px;
+    line-height:2;
+}
+
+/* ADVICE BANNER */
+
+.advice{
+    background:linear-gradient(120deg,#123d28,#287b43);
+    color:white;
+    padding:65px 8%;
+    text-align:center;
+}
+
+.advice h2{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.advice p{
+    line-height:1.9;
+    color:#e0f0e2;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0c281b;
+    color:white;
+    padding:40px 8% 20px;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    margin-bottom:30px;
+}
+
+footer h3{
+    color:#a5df75;
+    margin-bottom:15px;
+}
+
+footer p,footer a{
+    color:#c4d5c7;
+    font-size:13px;
+    line-height:2;
+    text-decoration:none;
+}
+
+footer a:hover{
+    color:#a5df75;
+}
+
+.copyright{
+    border-top:1px solid #ffffff22;
+    text-align:center;
+    padding-top:20px;
+    font-size:12px;
+    color:#aab9ad;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+    header{
+        justify-content:center;
+        gap:15px;
+    }
+
+    nav{
+        text-align:center;
+    }
+
+    nav a{
+        display:inline-block;
+        margin:6px;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero{
+        min-height:400px;
+    }
+
+    .heading h2{
+        font-size:26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<a href="#index.html" class="logo">🌱 AgriSmart</a>
+    <nav>
+        <a href="web.html">Home</a>
+        <a href="home.html">About</a>
+        <a href="crop.html">Crops</a>
+        <a href="tips.html">Farming Tips</a>
+        <a href="eqe.html">Smart Equipment</a>
+        <a href="market.html">Market</a>
+        <a href="gov.html">Schemes</a>
+        <a href="contact.html">Contact</a>
+
+        <button class="logout-btn" onclick="logoutUser()">
+            Logout
+        </button>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>35+</h2>
+        <p>Expert Farming Tips</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>03</h2>
+        <p>Major Crop Seasons</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>06</h2>
+        <p>Farming Categories</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>100%</h2>
+        <p>Learning for Farmers</p>
+    </div>
+
+</section>
+
+<!-- FARMING TIPS -->
+
+<section class="section" id="tips">
+
+    <div class="heading">
+        <span>FARMER KNOWLEDGE CENTER</span>
+        <h2>Essential Farming Tips</h2>
+        <p>Explore useful techniques for productive and sustainable farming.</p>
+    </div>
+
+    <div class="search-area">
+        <input type="text" id="searchInput"
+        placeholder="🔍 Search farming tips..."
+        onkeyup="searchTips()">
+    </div>
+
+    <div class="filters">
+        <button class="active" onclick="filterTips('all',this)">All Tips</button>
+        <button onclick="filterTips('soil',this)">Soil Health</button>
+        <button onclick="filterTips('water',this)">Water</button>
+        <button onclick="filterTips('crop',this)">Crop Care</button>
+        <button onclick="filterTips('technology',this)">Technology</button>
+        <button onclick="filterTips('management',this)">Management</button>
+    </div>
+
+    <div class="tips-grid" id="tipsGrid">
+
+        <div class="tip-card" data-category="soil">
+            <span class="tip-number">TIP 01</span>
+            <div class="tip-icon">🌱</div>
+            <h3>Soil Testing</h3>
+            <p>Test your soil regularly to understand nutrient levels, soil pH and fertility before cultivation.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 02</span>
+            <div class="tip-icon">🌾</div>
+            <h3>Quality Seeds</h3>
+            <p>Select certified seeds and varieties suitable for your local climate and farming conditions.</p>
+        </div>
+
+        <div class="tip-card" data-category="water">
+            <span class="tip-number">TIP 03</span>
+            <div class="tip-icon">💧</div>
+            <h3>Drip Irrigation</h3>
+            <p>Use drip irrigation where suitable to deliver water efficiently near plant roots.</p>
+        </div>
+
+        <div class="tip-card" data-category="soil">
+            <span class="tip-number">TIP 04</span>
+            <div class="tip-icon">🍂</div>
+            <h3>Organic Compost</h3>
+            <p>Use well-decomposed compost to improve soil structure and organic matter.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 05</span>
+            <div class="tip-icon">🔄</div>
+            <h3>Crop Rotation</h3>
+            <p>Rotate crops from different plant families to support soil health and reduce pest buildup.</p>
+        </div>
+
+        <div class="tip-card" data-category="water">
+            <span class="tip-number">TIP 06</span>
+            <div class="tip-icon">🌧️</div>
+            <h3>Rainwater Harvesting</h3>
+            <p>Collect and store rainwater to support agricultural activities during dry periods.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 07</span>
+            <div class="tip-icon">🐛</div>
+            <h3>Pest Monitoring</h3>
+            <p>Inspect crops regularly and seek expert advice when pest or disease symptoms appear.</p>
+        </div>
+
+        <div class="tip-card" data-category="technology">
+            <span class="tip-number">TIP 08</span>
+            <div class="tip-icon">📱</div>
+            <h3>Digital Agriculture</h3>
+            <p>Use agricultural apps for weather forecasts, crop information and market updates.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 09</span>
+            <div class="tip-icon">📊</div>
+            <h3>Farm Records</h3>
+            <p>Maintain records of seeds, expenses, fertilizers, production and income.</p>
+        </div>
+
+        <div class="tip-card" data-category="soil">
+            <span class="tip-number">TIP 10</span>
+            <div class="tip-icon">🌿</div>
+            <h3>Mulching</h3>
+            <p>Apply suitable mulch to conserve soil moisture and reduce weed growth.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 11</span>
+            <div class="tip-icon">🌻</div>
+            <h3>Intercropping</h3>
+            <p>Grow compatible crops together using recommended spacing and planting arrangements.</p>
+        </div>
+
+        <div class="tip-card" data-category="water">
+            <span class="tip-number">TIP 12</span>
+            <div class="tip-icon">🌊</div>
+            <h3>Drainage Management</h3>
+            <p>Maintain proper drainage to prevent excess water from damaging crop roots.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 13</span>
+            <div class="tip-icon">🌳</div>
+            <h3>Agroforestry</h3>
+            <p>Combine suitable trees with agricultural crops for diversified farm production.</p>
+        </div>
+
+        <div class="tip-card" data-category="soil">
+            <span class="tip-number">TIP 14</span>
+            <div class="tip-icon">🧪</div>
+            <h3>Balanced Nutrition</h3>
+            <p>Apply fertilizers according to soil test results and crop nutrient requirements.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 15</span>
+            <div class="tip-icon">🌼</div>
+            <h3>Beneficial Insects</h3>
+            <p>Protect pollinators and natural pest-control insects through responsible farming.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 16</span>
+            <div class="tip-icon">🚜</div>
+            <h3>Farm Machinery</h3>
+            <p>Use suitable agricultural machinery and maintain it regularly for efficient farm operations.</p>
+        </div>
+
+        <div class="tip-card" data-category="technology">
+            <span class="tip-number">TIP 17</span>
+            <div class="tip-icon">🌡️</div>
+            <h3>Weather Monitoring</h3>
+            <p>Check weather forecasts before sowing, irrigation, spraying and harvesting.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 18</span>
+            <div class="tip-icon">📦</div>
+            <h3>Grain Storage</h3>
+            <p>Store properly dried grains in clean, dry and pest-protected storage facilities.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 19</span>
+            <div class="tip-icon">🥬</div>
+            <h3>Nursery Management</h3>
+            <p>Prepare healthy seedlings using suitable growing media and proper nursery care.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 20</span>
+            <div class="tip-icon">💰</div>
+            <h3>Market Research</h3>
+            <p>Check market prices and demand before deciding where and when to sell produce.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 21</span>
+            <div class="tip-icon">🛡️</div>
+            <h3>Crop Insurance</h3>
+            <p>Understand eligible crop insurance schemes, coverage and application deadlines.</p>
+        </div>
+
+        <div class="tip-card" data-category="soil">
+            <span class="tip-number">TIP 22</span>
+            <div class="tip-icon">🌍</div>
+            <h3>Prevent Soil Erosion</h3>
+            <p>Use cover crops, contour farming and suitable vegetation to protect topsoil.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 23</span>
+            <div class="tip-icon">🌾</div>
+            <h3>Timely Harvesting</h3>
+            <p>Harvest crops at the recommended maturity stage to maintain quality.</p>
+        </div>
+
+        <div class="tip-card" data-category="technology">
+            <span class="tip-number">TIP 24</span>
+            <div class="tip-icon">🛰️</div>
+            <h3>Precision Farming</h3>
+            <p>Explore suitable digital tools and sensors to monitor farm conditions.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 25</span>
+            <div class="tip-icon">🐄</div>
+            <h3>Integrated Farming</h3>
+            <p>Combine suitable activities such as dairy, poultry and horticulture.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 26</span>
+            <div class="tip-icon">🌿</div>
+            <h3>Weed Management</h3>
+            <p>Control weeds at appropriate stages to reduce competition for water and nutrients.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 27</span>
+            <div class="tip-icon">♻️</div>
+            <h3>Waste Management</h3>
+            <p>Convert suitable crop residues into compost instead of burning agricultural waste.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 28</span>
+            <div class="tip-icon">🌞</div>
+            <h3>Heat Protection</h3>
+            <p>Protect sensitive crops from excessive heat using suitable local methods.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 29</span>
+            <div class="tip-icon">🧑‍🌾</div>
+            <h3>Expert Guidance</h3>
+            <p>Contact agricultural officers and Krishi Vigyan Kendras for technical support.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 30</span>
+            <div class="tip-icon">📅</div>
+            <h3>Farm Planning</h3>
+            <p>Prepare an annual plan according to land, water, budget and market demand.</p>
+        </div>
+
+        <div class="tip-card" data-category="crop">
+            <span class="tip-number">TIP 31</span>
+            <div class="tip-icon">🌱</div>
+            <h3>Seed Treatment</h3>
+            <p>Follow recommended seed treatment practices to protect against seed-borne diseases.</p>
+        </div>
+
+        <div class="tip-card" data-category="soil">
+            <span class="tip-number">TIP 32</span>
+            <div class="tip-icon">🌳</div>
+            <h3>Soil Conservation</h3>
+            <p>Maintain vegetation and use suitable conservation practices to protect farmland.</p>
+        </div>
+
+        <div class="tip-card" data-category="technology">
+            <span class="tip-number">TIP 33</span>
+            <div class="tip-icon">🤖</div>
+            <h3>Smart Technology</h3>
+            <p>Learn about automated irrigation and other appropriate smart farming solutions.</p>
+        </div>
+
+        <div class="tip-card" data-category="management">
+            <span class="tip-number">TIP 34</span>
+            <div class="tip-icon">🧹</div>
+            <h3>Equipment Cleaning</h3>
+            <p>Clean farming tools and machinery regularly to maintain hygiene.</p>
+        </div>
+
+        <div class="tip-card" data-category="water">
+            <span class="tip-number">TIP 35</span>
+            <div class="tip-icon">💦</div>
+            <h3>Water Conservation</h3>
+            <p>Use suitable water-saving techniques and avoid unnecessary irrigation.</p>
+        </div>
+
+    </div>
+
+    <p id="noResults" style="display:none;text-align:center;padding:30px;color:#777;">
+        No farming tips found. Try another search.
+    </p>
+
+</section>
+
+<!-- SEASONAL GUIDANCE -->
+
+<section class="section season">
+
+    <div class="heading">
+        <span>SEASONAL AGRICULTURE</span>
+        <h2>Farming According to Seasons</h2>
+        <p>Understand the three major agricultural seasons in India.</p>
+    </div>
+
+    <div class="season-grid">
+
+        <div class="season-card">
+            <h3>🌧️ Kharif Season</h3>
+            <p><b>June – October</b></p>
+            <p>Major crops: Rice, Soybean, Cotton, Maize and Bajra.</p>
+            <ul>
+                <li>Select suitable quality seeds.</li>
+                <li>Maintain proper drainage.</li>
+                <li>Monitor rainfall and crop health.</li>
+                <li>Manage weeds and pests.</li>
+            </ul>
+        </div>
+
+        <div class="season-card">
+            <h3>❄️ Rabi Season</h3>
+            <p><b>October – March</b></p>
+            <p>Major crops: Wheat, Gram, Jowar, Mustard and Onion.</p>
+            <ul>
+                <li>Prepare the field properly.</li>
+                <li>Select suitable crop varieties.</li>
+                <li>Manage irrigation carefully.</li>
+                <li>Monitor crop development.</li>
+            </ul>
+        </div>
+
+        <div class="season-card">
+            <h3>☀️ Zaid Season</h3>
+            <p><b>March – June</b></p>
+            <p>Major crops: Watermelon, Muskmelon, Cucumber and Vegetables.</p>
+            <ul>
+                <li>Use water-saving methods.</li>
+                <li>Maintain soil moisture.</li>
+                <li>Protect crops from excessive heat.</li>
+                <li>Use suitable mulching.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BANNER -->
+
+
+
+<!-- FOOTER -->
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* SEARCH FARMING TIPS */
+
+function searchTips(){
+
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".tip-card");
+    let visible = 0;
+
+    cards.forEach(card => {
+
+        let text = card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+            card.style.display = "block";
+            visible++;
+        }else{
+            card.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        visible === 0 ? "block" : "none";
+
+}
+
+/* FILTER FARMING TIPS */
+
+function filterTips(category, button){
+
+    let cards = document.querySelectorAll(".tip-card");
+    let visible = 0;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("searchInput").value = "";
+
+    cards.forEach(card => {
+
+        if(category === "all" || card.dataset.category === category){
+
+            card.style.display = "block";
+            visible++;
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        visible === 0 ? "block" : "none";
+
+}
+
+/* LOGOUT FUNCTION */
+
+function logoutUser(){
+
+    if(confirm("Are you sure you want to logout?")){
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

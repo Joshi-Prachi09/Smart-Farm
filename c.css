@@ -1,0 +1,166 @@
+
+<section id="schemes" style="padding:60px 8%; background:#f1f8e9;">
+  <h2 style="text-align:center;color:#1b5e20;font-size:32px;">
+    Government Schemes for Farmers
+  </h2>
+  <p style="text-align:center;color:#555;margin-bottom:30px;">
+    Important Central and Maharashtra Government Schemes
+  </p>
+
+  <div class="scheme-container">
+
+    <div class="scheme-card">
+      <h3>1. PM-KISAN Samman Nidhi</h3>
+      <p>Eligible farmer families receive ₹6,000 per year through DBT in three instalments.</p>
+      <a href="https://pmkisan.gov.in/" target="_blank">Apply / Check Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>2. Namo Shetkari Mahasanman Nidhi</h3>
+      <p>Maharashtra scheme providing eligible farmers additional financial assistance.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/" target="_blank">Official Portal</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>3. PM Fasal Bima Yojana</h3>
+      <p>Crop insurance support against notified natural risks, pests and diseases.</p>
+      <a href="https://pmfby.gov.in/" target="_blank">Apply / Check Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>4. Kisan Credit Card (KCC)</h3>
+      <p>Provides farmers access to short-term agricultural credit through banks.</p>
+      <a href="https://www.myscheme.gov.in/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>5. PM Krishi Sinchayee Yojana</h3>
+      <p>Supports efficient irrigation methods such as drip and sprinkler systems.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/Farmer/" target="_blank">Apply on MahaDBT</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>6. Soil Health Card Scheme</h3>
+      <p>Provides soil information and recommendations for suitable fertilisers.</p>
+      <a href="https://soilhealth.dac.gov.in/" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>7. Sub-Mission on Agricultural Mechanization</h3>
+      <p>Supports access to modern agricultural machinery and equipment.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/Farmer/" target="_blank">Apply on MahaDBT</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>8. Dr. Babasaheb Ambedkar Krushi Swavalamban Yojana</h3>
+      <p>A Maharashtra scheme supporting eligible farmers from Scheduled Caste categories.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/Farmer/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>9. Birsa Munda Krushi Kranti Yojana</h3>
+      <p>A Maharashtra scheme for eligible tribal farmers.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/Farmer/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>10. Bhausaheb Fundkar Phalbaag Lagvad Yojana</h3>
+      <p>Supports eligible farmers in fruit orchard plantation.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/Farmer/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>11. Mission for Integrated Development of Horticulture</h3>
+      <p>Promotes horticulture, fruits, vegetables and related development.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/Farmer/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>12. PM Kisan Maandhan Yojana</h3>
+      <p>A contributory pension scheme for eligible small and marginal farmers.</p>
+      <a href="https://maandhan.in/" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>13. e-NAM (National Agriculture Market)</h3>
+      <p>Online agricultural marketplace connecting farmers with markets and buyers.</p>
+      <a href="https://www.enam.gov.in/" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>14. Agriculture Infrastructure Fund</h3>
+      <p>Financing support for eligible post-harvest and agricultural infrastructure projects.</p>
+      <a href="https://agriinfra.dac.gov.in/" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>15. Paramparagat Krishi Vikas Yojana</h3>
+      <p>Promotes organic farming practices and related support.</p>
+      <a href="https://www.myscheme.gov.in/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>16. National Food Security Mission</h3>
+      <p>Supports improvement in production of important food crops.</p>
+      <a href="https://www.myscheme.gov.in/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>17. Gopinath Munde Shetkari Apghat Suraksha</h3>
+      <p>Maharashtra farmer accident assistance scheme, subject to eligibility and rules.</p>
+      <a href="https://mahadbt.maharashtra.gov.in/Farmer/" target="_blank">Scheme Details</a>
+    </div>
+
+    <div class="scheme-card">
+      <h3>18. National Mission on Natural Farming</h3>
+      <p>Encourages natural farming methods and sustainable agriculture.</p>
+      <a href="https://www.myscheme.gov.in/" target="_blank">Scheme Details</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.scheme-container {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:22px;
+}
+
+.scheme-card {
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,0.10);
+  border-left:5px solid #388e3c;
+  transition:0.3s;
+}
+
+.scheme-card:hover {
+  transform:translateY(-6px);
+}
+
+.scheme-card h3 {
+  color:#1b5e20;
+  font-size:19px;
+}
+
+.scheme-card p {
+  color:#555;
+  line-height:1.6;
+}
+
+.scheme-card a {
+  display:inline-block;
+  background:#2e7d32;
+  color:white;
+  padding:10px 15px;
+  text-decoration:none;
+  border-radius:6px;
+  margin-top:10px;
+}
+
+.scheme-card a:hover {
+  background:#1b5e20;
+}
+</style>
